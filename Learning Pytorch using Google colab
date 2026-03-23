@@ -1,0 +1,184 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyMyw8nCI2p75ILae9OhKXab"
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "source": [
+        "import torch\n",
+        "print(torch.__version__)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "BbwnuNLNbSeb",
+        "outputId": "53f50568-0cc6-48c2-b88f-fa37185b016c"
+      },
+      "execution_count": 1,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "2.10.0+cpu\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "x=torch.tensor([1,2])\n",
+        "y=torch.tensor([3,4])\n",
+        "\n",
+        "print(x.shape)\n",
+        "\n",
+        "\n",
+        "print(x+y)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "9xmLRlPbbgi6",
+        "outputId": "9e92e9b2-eb26-468b-fb3d-624977529608"
+      },
+      "execution_count": 8,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "torch.Size([2])\n",
+            "ReLU()\n",
+            "tensor([4, 6])\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import torch.nn as nn\n",
+        "\n",
+        "model=nn.Linear(20,30, bias=False)\n",
+        "print(nn.ReLU(model))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "CvHIb4XDcS0S",
+        "outputId": "19c427cc-15f4-4b90-bd2e-e3913a5b7197"
+      },
+      "execution_count": 10,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "ReLU(\n",
+            "  inplace=True\n",
+            "  (inplace): Linear(in_features=20, out_features=30, bias=False)\n",
+            ")\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import torch\n",
+        "import torch.nn as nn\n",
+        "import torch.optim as optim\n",
+        "\n",
+        "x_train=torch.tensor([[1.0],[2.0],[3.0],[4.0],[5.0]])\n",
+        "\n",
+        "y_train=torch.tensor([[30.0],[40.0],[50.0],[60.0],[70.0]])\n",
+        "\n",
+        "print(x_train.shape, y_train.shape)\n",
+        "\n",
+        "print(x_train.dtype, y_train.dtype)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "DCc-Nc7veSSC",
+        "outputId": "a93a64df-d2d2-4129-b246-234870e78967"
+      },
+      "execution_count": 26,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "torch.Size([5, 1]) torch.Size([5, 1])\n",
+            "torch.float32 torch.float32\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "model=nn.Sequential(\n",
+        "    nn.Linear(1,1)\n",
+        ")\n",
+        "\n",
+        "criterion=nn.MSELoss()\n",
+        "\n",
+        "optimizer=optim.SGD(model.parameters(),lr=0.001)\n",
+        "\n",
+        "\n",
+        "for epoch in range(100):\n",
+        "  optimizer.zero_grad()\n",
+        "\n",
+        "  output=model(x_train)\n",
+        "\n",
+        "  loss=criterion(output,y_train)\n",
+        "\n",
+        "  loss.backward()\n",
+        "\n",
+        "  optimizer.step()\n",
+        "\n",
+        "print(output)\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "goEd0FLoiVJE",
+        "outputId": "269a9f85-3c0c-4f6b-b2a4-e7604bf8a593"
+      },
+      "execution_count": 29,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "tensor([[17.1089],\n",
+            "        [30.0659],\n",
+            "        [43.0229],\n",
+            "        [55.9799],\n",
+            "        [68.9369]], grad_fn=<AddmmBackward0>)\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
